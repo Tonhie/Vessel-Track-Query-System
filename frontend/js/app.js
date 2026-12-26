@@ -83,6 +83,7 @@ createApp({
         await loadOverview(false);
         S.ready = true;
         setMode('overview');
+        drawFleet();           // 船标图层此刻才加到地图上，重绘一次让船型颜色生效
         chart.map.flyTo(S.user.role === 'PORT' ? [30.7, 122.1] : [30.2, 122.6], S.user.role === 'PORT' ? 8.5 : 6.5, { duration: 1.2 });
       });
     }

@@ -502,9 +502,9 @@ def event_handle(event_id: int, body: HandleIn, user: dict = Depends(require("ca
     with session(user) as cur:
         cur.execute(
             """UPDATE alarm_event
-                  SET status = %(s)s,
-                      handled_by = CASE WHEN %(s)s = 'OPEN' THEN NULL ELSE %(u)s END,
-                      handled_at = CASE WHEN %(s)s = 'OPEN' THEN NULL ELSE now() END,
+                  SET status = %(s)s::varchar,
+                      handled_by = CASE WHEN %(s)s::varchar = 'OPEN' THEN NULL ELSE %(u)s END,
+                      handled_at = CASE WHEN %(s)s::varchar = 'OPEN' THEN NULL ELSE now() END,
                       handle_note = NULLIF(%(n)s, '')
                 WHERE event_id = %(id)s""",
             {"s": body.status, "u": user["uid"], "n": body.note.strip(), "id": event_id})
